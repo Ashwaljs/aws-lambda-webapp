@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Lambda Serverless App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>☁️ <span>AWS Lambda</span> Serverless App</h1>
+  <span class="header-badge">SERVERLESS</span>
+</header>
+
+<div id="api-status">Checking API status...</div>
+
+<main>
+
+  <!-- User Registration -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">📝</span>
+      <h2>User Registration</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg-name">Full Name *</label>
+          <input type="text" id="reg-name" placeholder="e.g. John Doe" />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address *</label>
+          <input type="email" id="reg-email" placeholder="e.g. john@example.com" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg-phone">Phone Number</label>
+        <input type="text" id="reg-phone" placeholder="e.g. +1-555-000-0000" />
+      </div>
+      <button class="btn" id="reg-btn" onclick="registerUser()">Register User</button>
+      <div class="status-msg" id="reg-status"></div>
+    </div>
+  </div>
+
+  <!-- Data Processing -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">⚙️</span>
+      <h2>Text Processing</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-group">
+        <label for="proc-text">Enter Text</label>
+        <textarea id="proc-text" placeholder="Type or paste your text here..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="proc-op">Operation</label>
+          <select id="proc-op">
+            <option value="analyze">📊 Text Analysis</option>
+            <option value="uppercase">🔠 Uppercase</option>
+            <option value="lowercase">🔡 Lowercase</option>
+            <option value="reverse">🔄 Reverse</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;">
+          <button class="btn" id="proc-btn" onclick="processData()" style="width:100%">Process Data</button>
+        </div>
+      </div>
+      <div class="status-msg" id="proc-status"></div>
+    </div>
+  </div>
+
+  <!-- Calculator -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">🧮</span>
+      <h2>Calculator</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="calc-num1">Number 1</label>
+          <input type="number" id="calc-num1" placeholder="e.g. 10" />
+        </div>
+        <div class="form-group">
+          <label for="calc-op">Operation</label>
+          <select id="calc-op">
+            <option value="add">➕ Addition</option>
+            <option value="subtract">➖ Subtraction</option>
+            <option value="multiply">✖️ Multiplication</option>
+            <option value="divide">➗ Division</option>
+            <option value="power">^ Power</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="calc-num2">Number 2</label>
+          <input type="number" id="calc-num2" placeholder="e.g. 5" />
+        </div>
+      </div>
+      <button class="btn" id="calc-btn" onclick="calculate()">Calculate</button>
+      <div class="status-msg" id="calc-status"></div>
+    </div>
+  </div>
+
+  <!-- User Management -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">👥</span>
+      <h2>User Management</h2>
+    </div>
+    <div class="card-body">
+      <button class="btn btn-secondary" id="users-btn" onclick="getUsers()">Get All Users</button>
+      <div class="status-msg" id="users-status"></div>
+      <table id="users-table">
+        <thead>
+          <tr>
+            <th>User ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Registered</th>
+          </tr>
+        </thead>
+        <tbody id="users-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- System Info -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">ℹ️</span>
+      <h2>System Information</h2>
+    </div>
+    <div class="card-body">
+      <button class="btn btn-secondary" id="info-btn" onclick="getSystemInfo()">Get System Info</button>
+      <div class="status-msg" id="info-status"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Built with ❤️ using <strong>AWS Lambda</strong> · API Gateway · DynamoDB · S3 &nbsp;|&nbsp;
+  <a href="https://github.com" target="_blank">View on GitHub</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

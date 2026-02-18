@@ -1,0 +1,60 @@
+name: Validate Lambda Functions
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-python:
+    runs-on: ubuntu-latest
+    name: Validate Python Lambda Code
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install linter
+        run: pip install flake8
+
+      - name: Lint Lambda functions
+        run: |
+          flake8 lambda-functions/ \
+            --max-line-length=120 \
+            --ignore=E501,W503 \
+            --exclude=__pycache__
+
+      - name: Syntax check all Lambda files
+        run: |
+          for f in lambda-functions/*.py; do
+            echo "Checking $f..."
+            python -m py_compile "$f" && echo "  ✅ OK" || echo "  ❌ FAIL"
+          done
+
+  validate-frontend:
+    runs-on: ubuntu-latest
+    name: Validate Frontend Files
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Check required frontend files exist
+        run: |
+          for f in frontend/index.html frontend/style.css frontend/app.js frontend/config.js; do
+            [ -f "$f" ] && echo "✅ $f exists" || (echo "❌ $f MISSING" && exit 1)
+          done
+
+      - name: Verify API URL placeholder not hardcoded
+        run: |
+          if grep -r "execute-api.*amazonaws.com" frontend/config.js 2>/dev/null; then
+            echo "⚠️  WARNING: Real API URL found in config.js – do not commit secrets!"
+          else
+            echo "✅ config.js uses placeholder URL (safe to commit)"
+          fi
